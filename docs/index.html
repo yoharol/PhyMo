@@ -3,50 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhyMo: Physically Grounded Monocular 3D Quadruped Motion Reconstruction</title>
-  <meta name="description" content="PhyMo recovers world-grounded, constant-bone, physically consistent 3D quadruped motion from monocular wildlife video across 23 species, plus millisecond Gravity-View neural reconstructors." />
-  <meta property="og:title" content="PhyMo: Physically Grounded Monocular 3D Quadruped Motion Reconstruction" />
-  <meta property="og:description" content="World-grounded 3D quadruped locomotion across 23 wildlife species and millisecond Gravity-View neural reconstructors." />
+  <title>PhyMo: Physically Grounded Animal Motion from Wild Video</title>
+  <meta name="description" content="PhyMo reconstructs world-grounded, physically consistent 3D quadruped locomotion across 23 species from casual monocular video and runs in 3.1 ms with neural regression." />
+  <meta property="og:title" content="PhyMo: Physically Grounded Animal Motion from Wild Video" />
+  <meta property="og:description" content="World-grounded 3D quadruped motion reconstruction across diverse species in 3.1 ms." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/teaser.png" />
+  <meta property="og:image" content="assets/videos/hero_teaser.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B4965'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <nav class="topbar" aria-label="Primary navigation">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="assets/autodesk_logo.svg" alt="Autodesk" />
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-name">PhyMo</span>
-      </a>
-      <div class="nav-links">
-        <a href="#abstract">Abstract</a>
-        <a href="#comparisons">Qualitative Demo</a>
-        <a href="#gallery">Species Gallery</a>
-        <a href="#method">Method</a>
-        <a href="#results">Benchmarks</a>
-        <a href="#corpus">Corpus</a>
-        <a href="#bibtex">BibTeX</a>
-      </div>
-    </div>
-  </nav>
-
-  <header id="top" class="hero">
+  <header class="hero">
     <div class="container">
+      <div class="venue-badge">
+        <img class="brand-logo" src="assets/autodesk_logo.svg" alt="Autodesk" />
+        <span>Research Technical Report</span>
+      </div>
+
       <h1 class="title">
-        PhyMo: Physically Grounded Monocular 3D Quadruped Motion Reconstruction Across Diverse Species
+        PhyMo: Physically Grounded Animal Motion Reconstruction from Wild Video
       </h1>
 
       <div class="authors">
-        <span class="author-item">
-          <a href="https://yuhan-wu.xyz/" target="_blank" rel="noopener">Yuhan Wu</a><sup>1,2</sup>
-        </span>
-        <span class="author-item">
-          <a href="mailto:jenmy.zhang@autodesk.com">Jenmy Zhang</a><sup>2</sup>
-        </span>
+        <a href="https://yuhan-wu.xyz/" target="_blank" rel="noopener">Yuhan Wu</a><sup>1,2</sup>
+        <span class="author-sep">&nbsp;&nbsp;</span>
+        <a href="mailto:jenmy.zhang@autodesk.com">Jenmy Zhang</a><sup>2</sup>
       </div>
 
       <div class="affiliations">
@@ -56,7 +39,7 @@
 
       <div class="emails">
         <a href="mailto:yoharol@outlook.com">yoharol@outlook.com</a>
-        <span class="email-sep" aria-hidden="true">·</span>
+        <span aria-hidden="true">·</span>
         <a href="mailto:jenmy.zhang@autodesk.com">jenmy.zhang@autodesk.com</a>
       </div>
 
@@ -65,17 +48,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
           Paper PDF
         </a>
-        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#release-roadmap" target="_blank" rel="noopener" title="Repository prepared; training and solver code releasing soon">
+        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#release-roadmap" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="4" x2="11" y2="20"/></svg>
           Code <span class="soon-tag">Soon</span>
         </a>
-        <a class="btn btn-secondary" href="#corpus">
+        <a class="btn btn-secondary" href="https://github.com/yoharol/PhyMo#release-roadmap" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
-          23-Species Corpus
-        </a>
-        <a class="btn btn-secondary" href="#comparisons">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 8.5 16 12 10 15.5" fill="currentColor" stroke="none"/></svg>
-          Qualitative Demos
+          23-Species Corpus <span class="soon-tag">Soon</span>
         </a>
         <a class="btn btn-secondary" href="#bibtex">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM13 7h4v4h-4z"/><path d="M7 11v2a3 3 0 0 1-3 3M17 11v2a3 3 0 0 1-3 3"/></svg>
@@ -83,481 +62,172 @@
         </a>
       </div>
 
-      <div class="hero-media card">
-        <div class="hero-controls">
-          <div class="hero-toggle" role="tablist" aria-label="Teaser display mode">
-            <button id="tab-hero-video" class="pill-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="hero-video-pane" data-hero-mode="video">Synchronized Video Demo</button>
-            <button id="tab-hero-teaser" class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="hero-teaser-pane" data-hero-mode="teaser">World Trajectory Overview</button>
-          </div>
-          <button id="hero-play" class="mini-btn" type="button" aria-pressed="true">Pause</button>
-        </div>
-
-        <div id="hero-video-pane" class="hero-pane" role="tabpanel" aria-labelledby="tab-hero-video">
-          <video id="hero-video" autoplay loop muted playsinline preload="metadata" poster="assets/videos/hero_horse.jpg">
-            <source src="assets/videos/hero_horse.mp4" type="video/mp4" />
+      <div class="teaser-wrap">
+        <p class="teaser-lead">
+          <strong>PhyMo</strong> turns casual monocular wildlife videos into clean, world-grounded 3D locomotion via offline physics optimization, then distills a 20,906-clip corpus into a real-time feed-forward neural reconstructor (<strong>3.1&nbsp;ms</strong> per clip on GPU).
+        </p>
+        <div class="video-card teaser-card">
+          <video id="hero-video" autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/hero_teaser.jpg">
+            <source src="assets/videos/hero_teaser.mp4" type="video/mp4" />
           </video>
-          <p class="caption">
-            <strong>Recovering the animal and camera together.</strong> Left: monocular tracking shot with 2D landmarks. Center: reconstructed world-grounded 3D motion over flat ground (<em>z</em> = 0) with cast shadows (orange: left limbs, blue: right limbs, red soles: stance contacts). Right: decoupled global animal trajectory and oriented moving camera path.
-          </p>
         </div>
-
-        <div id="hero-teaser-pane" class="hero-pane" role="tabpanel" aria-labelledby="tab-hero-teaser" hidden>
-          <img src="assets/teaser.png" alt="PhyMo teaser showing RGB frames, world-space 3D poses, and decoupled animal and camera trajectories" />
-          <p class="caption">
-            <strong>World-grounded 3D quadruped motion reconstruction.</strong> Top: sampled RGB keyframes with 2D landmarks and projected 3D skeletons. Bottom left: world-space 3D poses over checkerboard ground (orange left limbs, blue right limbs, crimson stance soles). Bottom right: decoupled animal path and oriented camera trajectory.
-          </p>
+        <div class="legend" aria-label="Visualization color key">
+          <span><i class="dot dot-orange"></i>Left limbs</span>
+          <span><i class="dot dot-blue"></i>Right limbs</span>
+          <span><i class="dot dot-red"></i>Grounded stance soles</span>
+          <span><i class="dot dot-green"></i>World CoM trajectory</span>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <section id="abstract">
+    <section id="wild-results" class="section">
       <div class="container">
-        <div class="stats-grid" aria-label="Key highlights">
-          <div class="stat-card">
-            <div class="stat-value">−50.5%</div>
-            <div class="stat-label">Real-Mocap 3D Error</div>
-            <p class="stat-desc">Identical Temporal Transformers trained on PhyMo 3D labels halve real-mocap MPJPE relative to released Kirin 3D estimates (zero real mocap used).</p>
+        <div class="sec-head">
+          <div>
+            <h2>Results on Unseen In-the-Wild Videos</h2>
+            <p class="sec-lead">
+              Held-out test clips reconstructed directly by our real-time <strong>Neural Regression</strong> network (3.1&nbsp;ms GPU) with zero species labels at test time. Click any clip to inspect full size.
+            </p>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">3.1 ms</div>
-            <div class="stat-label">Feed-Forward Inference</div>
-            <p class="stat-desc">Gravity-View regression runs &gt;16,000× faster on a single RTX 5070 Ti GPU than offline CPU optimization (51–58 s/clip) while beating offline 2D alignment on 278 unseen wild clips.</p>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">23 Species</div>
-            <div class="stat-label">Two-Tier 3D Corpus</div>
-            <p class="stat-desc">20,906 quality-scored fits for factorized neural training, anchored with 3,552 strictly certified high-confidence clips.</p>
+          <div class="speed-bar" role="group" aria-label="Playback speed">
+            <button id="toggle-all-play" class="mini-btn" type="button" aria-pressed="true">Pause</button>
+            <button class="mini-btn speed-btn" type="button" aria-pressed="false" data-speed="0.5">0.5×</button>
+            <button class="mini-btn speed-btn is-active" type="button" aria-pressed="true" data-speed="1">1.0×</button>
           </div>
         </div>
 
+        <div class="grid-2">
+          <figure class="video-card clickable" data-title="Horse — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_horse.jpg" data-src="assets/videos/res_horse.mp4"></video>
+            <figcaption><strong>Horse</strong> · Trotting stride with steady world travel</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Tiger — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_tiger.jpg" data-src="assets/videos/res_tiger.mp4"></video>
+            <figcaption><strong>Tiger</strong> · Shallow-water walk with smooth limb coordination</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Wolf — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_wolf.jpg" data-src="assets/videos/res_wolf.mp4"></video>
+            <figcaption><strong>Wolf</strong> · Lateral trot across ice with grounded paws</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Deer — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_deer.jpg" data-src="assets/videos/res_deer.mp4"></video>
+            <figcaption><strong>Deer</strong> · Continuous world path across ridge foliage</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Leopard — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_leopard.jpg" data-src="assets/videos/res_leopard.mp4"></video>
+            <figcaption><strong>Leopard</strong> · Turning stealth gait preserving spine proportions</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Zebra — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_zebra.jpg" data-src="assets/videos/res_zebra.mp4"></video>
+            <figcaption><strong>Zebra</strong> · Energetic trot in sunlit dust</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Elephant — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_elephant.jpg" data-src="assets/videos/res_elephant.mp4"></video>
+            <figcaption><strong>Elephant</strong> · Heavy columnar gait without elephant mocap</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Cow — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_cow.jpg" data-src="assets/videos/res_cow.mp4"></video>
+            <figcaption><strong>Cow</strong> · Clean farm pasture walk with locked stance</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Polar Bear — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_bear.jpg" data-src="assets/videos/res_bear.mp4"></video>
+            <figcaption><strong>Polar Bear</strong> · Plantigrade locomotion over uneven snow</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Sheep — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_sheep.jpg" data-src="assets/videos/res_sheep.mp4"></video>
+            <figcaption><strong>Sheep</strong> · Compact body stride tracking crowd motion</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Moose — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_moose.jpg" data-src="assets/videos/res_moose.mp4"></video>
+            <figcaption><strong>Moose</strong> · Long-legged woodland walk under partial brush</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Pig — Input vs. Ours (Neural Regression, 3.1 ms)">
+            <video autoplay loop muted playsinline preload="metadata" poster="assets/videos/res_pig.jpg" data-src="assets/videos/res_pig.mp4"></video>
+            <figcaption><strong>Pig</strong> · Short-limb close-up walk without distortion</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="kirin-compare" class="section alt-bg">
+      <div class="container">
+        <h2>Comparison with Kirin 3D</h2>
+        <p class="sec-lead">
+          Rendered at matched clip scale over the same world ground grid. Whereas released <strong>Kirin 3D</strong> trajectories slide, drift vertically, or collapse legs mid-stride without contact locks, our <strong>Neural Regression</strong> model keeps constant bilateral bone lengths, crisp contact phases, and grounded travel.
+        </p>
+
+        <div class="stack-list">
+          <figure class="video-card clickable" data-title="Deer — Input vs. Kirin 3D vs. Ours (Neural Regression)">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/kirin_deer.jpg" data-src="assets/videos/kirin_deer.mp4"></video>
+            <figcaption><strong>Deer:</strong> Kirin 3D drifts in tight loops and slides laterally across tiles; Ours runs forward cleanly with planted hooves.</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Horse — Input vs. Kirin 3D vs. Ours (Neural Regression)">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/kirin_horse.jpg" data-src="assets/videos/kirin_horse.mp4"></video>
+            <figcaption><strong>Horse:</strong> Kirin 3D floats with stiff straight knees; Ours recovers natural knee/hock flexion and steady trotting contact.</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Zebra — Input vs. Kirin 3D vs. Ours (Neural Regression)">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/kirin_zebra.jpg" data-src="assets/videos/kirin_zebra.mp4"></video>
+            <figcaption><strong>Zebra:</strong> Clear reduction in stance sliding and vertical wobble relative to Kirin 3D.</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Cow — Input vs. Kirin 3D vs. Ours (Neural Regression)">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/kirin_cow.jpg" data-src="assets/videos/kirin_cow.mp4"></video>
+            <figcaption><strong>Cow:</strong> Kirin 3D crosses and drags hooves horizontally; Ours yields alternating four-beat stances.</figcaption>
+          </figure>
+          <figure class="video-card clickable" data-title="Sheep — Input vs. Kirin 3D vs. Ours (Neural Regression)">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/kirin_sheep.jpg" data-src="assets/videos/kirin_sheep.mp4"></video>
+            <figcaption><strong>Sheep:</strong> Kirin 3D limbs tilt and buckle sideways mid-run; Ours stays upright and anatomically coherent.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="method-compare" class="section">
+      <div class="container">
+        <h2>Offline PhyMo vs. Real-Time Neural Models</h2>
+        <p class="sec-lead">
+          Side-by-side comparison across our full stack: <strong>Input Video</strong>, <strong>Offline PhyMo</strong> (~55&nbsp;s/clip CPU), <strong>Neural Regression</strong> (3.1&nbsp;ms GPU), and <strong>Flow Matching DiT</strong> (Best-of-4, 31.1&nbsp;ms GPU). Feed-forward distillation smooths residual offline chatter while accelerating inference by over 16,000×.
+        </p>
+
+        <div class="stack-list">
+          <figure class="video-card clickable" data-title="Tiger — 4-Way Method Comparison">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_tiger.jpg" data-src="assets/videos/fourway_tiger.mp4"></video>
+          </figure>
+          <figure class="video-card clickable" data-title="Elephant — 4-Way Method Comparison">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_elephant.jpg" data-src="assets/videos/fourway_elephant.mp4"></video>
+          </figure>
+          <figure class="video-card clickable" data-title="Horse — 4-Way Method Comparison">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_horse.jpg" data-src="assets/videos/fourway_horse.mp4"></video>
+          </figure>
+          <figure class="video-card clickable" data-title="Deer — 4-Way Method Comparison">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/fourway_deer.jpg" data-src="assets/videos/fourway_deer.mp4"></video>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section alt-bg">
+      <div class="container narrow">
         <h2>Abstract</h2>
-        <div class="prose abstract-box">
-          <p>
-            Reconstructing world-grounded 3D quadruped locomotion from casual monocular video is severely ill-posed due to moving cameras, frequent occlusion, and wide morphological diversity across species. Unlike human capture, where abundant 3D motion capture powers end-to-end regressors, real animal mocap remains scarce and restricted to a few domestic species. We present <strong>PhyMo</strong>, a physically grounded offline framework that factors reconstruction along explicit geometric and physical invariants: decoupling camera and horizontal trunk travel via static background tracks, enforcing clip-shared bilateral bone lengths, refining revisable four-foot contacts and continuous rigid-body support with a soft domestic-mocap prior, and solving internal limb articulation via endpoint-preserving coplanar kinematics. Applied across AiM3D wildlife videos spanning 23 species, PhyMo produces a quality-annotated 3D corpus that lowers stance foot slip over Kirin's released trajectories on nearly all unseen test clips and cuts real-mocap 3D error by 50.5% under matched neural supervision. Distilling this quality-weighted corpus anchored by real dog and horse mocap yields species-agnostic Gravity-View feed-forward models with exact constant bone lengths: a deterministic Temporal Transformer runs in 3.1&nbsp;ms per clip while surpassing offline image alignment, and a quality-conditioned Flow Matching DiT reduces occluded-leg 3D error by 14.5% under sustained two-leg occlusion.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="comparisons" class="alt-bg">
-      <div class="container">
-        <h2>Qualitative Unseen Wildlife Comparison</h2>
-        <p class="section-lead">
-          Held-out unseen test clips comparing <strong>Input Video + 2D</strong>, <strong>Offline PhyMo</strong>, <strong>Neural Regression (3.1&nbsp;ms GPU)</strong>, and <strong>Flow Matching DiT (Best-of-4, 31.1&nbsp;ms GPU)</strong> without species identifiers. Kirin 3D uses a distinct exported skeleton without a trunk segment and is compared quantitatively under the common-skeleton protocol in <a href="#results">Benchmarks</a> below.
+        <p class="abstract-text">
+          Reconstructing world-grounded 3D quadruped locomotion from casual monocular video is severely ill-posed due to moving cameras, occlusion, and huge morphological diversity across species. Unlike human motion capture, real 3D animal mocap remains scarce and restricted to a few domestic species. We introduce <strong>PhyMo</strong>, a physics-guided offline framework that decouples moving cameras via static background tracks, enforces clip-shared constant bilateral bone lengths, refines four-foot contacts and continuous rigid-body support forces, and solves coplanar limb kinematics. Scaling PhyMo across wild videos spanning 23 species yields a quality-scored 3D corpus (20,906 fits) used to train species-agnostic Gravity-View neural reconstructors — cutting real-mocap 3D error by 50.5% over Kirin 3D supervision and running in 3.1&nbsp;ms per clip on GPU.
         </p>
 
-        <div class="color-legend" aria-label="Skeleton and trajectory color legend">
-          <span><i class="dot dot-orange"></i>Left limbs</span>
-          <span><i class="dot dot-blue"></i>Right limbs</span>
-          <span><i class="dot dot-red"></i>Stance soles &amp; contact timeline</span>
-          <span><i class="dot dot-green"></i>World ground trajectory</span>
-        </div>
-
-        <div class="card demo-stage">
-          <div class="demo-controls">
-            <div class="species-tabs" role="tablist" aria-label="Select unseen wildlife test clip">
-              <button class="pill-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="compare-video-box" data-clip="tiger">Tiger</button>
-              <button class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="compare-video-box" data-clip="elephant">Elephant</button>
-              <button class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="compare-video-box" data-clip="horse">Horse</button>
-              <button class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="compare-video-box" data-clip="zebra">Zebra</button>
-              <button class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="compare-video-box" data-clip="deer">Deer</button>
-              <button class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="compare-video-box" data-clip="dog">Dog</button>
-            </div>
-            <div class="playback-controls">
-              <button id="compare-play" class="mini-btn" type="button" aria-pressed="true">Pause</button>
-              <button class="mini-btn speed-btn" type="button" aria-pressed="false" data-speed="0.5">0.5×</button>
-              <button class="mini-btn speed-btn is-active" type="button" aria-pressed="true" data-speed="1">1.0×</button>
-            </div>
-          </div>
-
-          <div id="compare-video-box" class="video-frame">
-            <video id="compare-video" autoplay loop muted playsinline controls preload="metadata" poster="assets/videos/compare_tiger.jpg">
-              <source id="compare-source" src="assets/videos/compare_tiger.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <p id="compare-caption" class="caption">
-            <strong>Tiger (unseen test clip):</strong> Both feed-forward Gravity-View models match offline PhyMo's body proportions, world travel (green path), and stance foot contacts (red bars below) without any species label. Neural Regression runs in 3.1&nbsp;ms on GPU; Flow Matching DiT (Best-of-4) preserves richer swing excursion.
-          </p>
-        </div>
+        <figure class="overview-fig">
+          <img src="assets/pipeline.png" alt="Overview of the factored offline PhyMo pipeline" />
+          <figcaption>
+            <strong>Pipeline overview.</strong> Offline PhyMo locks moving camera &amp; ground travel, bilateral morphology, four-foot support &amp; rigid-body dynamics, and coplanar limb kinematics — supplying clean 3D supervision to train fast feed-forward neural reconstructors.
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="gallery">
-      <div class="container">
-        <h2>World-Grounded Multi-Species Gallery</h2>
-        <p class="section-lead">
-          Despite training priors solely on real dog and horse mocap, offline PhyMo stabilizes monocular reconstructions across 23 diverse quadruped morphologies. Filter by family or click any clip to inspect full-size.
-        </p>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter gallery by morphological family">
-          <button class="pill-btn is-active" type="button" role="tab" aria-selected="true" data-family="all">All (9 Species)</button>
-          <button class="pill-btn" type="button" role="tab" aria-selected="false" data-family="ungulates">Ungulates</button>
-          <button class="pill-btn" type="button" role="tab" aria-selected="false" data-family="carnivores">Carnivores</button>
-          <button class="pill-btn" type="button" role="tab" aria-selected="false" data-family="megafauna">Megafauna &amp; Compact</button>
-        </div>
-
-        <div class="gallery-grid">
-          <article class="gallery-card card" data-family="ungulates" data-title="Horse (Ungulates)">
-            <div class="gallery-head"><strong>Horse</strong><span>Ungulates · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_horse.jpg" data-src="assets/videos/gal_horse.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="ungulates" data-title="Deer (Ungulates)">
-            <div class="gallery-head"><strong>Deer</strong><span>Ungulates · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_deer.jpg" data-src="assets/videos/gal_deer.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="ungulates" data-title="Zebra (Ungulates)">
-            <div class="gallery-head"><strong>Zebra</strong><span>Ungulates · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_zebra.jpg" data-src="assets/videos/gal_zebra.mp4"></video>
-          </article>
-
-          <article class="gallery-card card" data-family="carnivores" data-title="Tiger (Carnivores)">
-            <div class="gallery-head"><strong>Tiger</strong><span>Carnivores · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_tiger.jpg" data-src="assets/videos/gal_tiger.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="carnivores" data-title="Wolf (Carnivores)">
-            <div class="gallery-head"><strong>Wolf</strong><span>Carnivores · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_wolf.jpg" data-src="assets/videos/gal_wolf.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="carnivores" data-title="Dog (Carnivores · In-Prior)">
-            <div class="gallery-head"><strong>Dog</strong><span>Carnivores (In-Prior) · Click</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_dog.jpg" data-src="assets/videos/gal_dog.mp4"></video>
-          </article>
-
-          <article class="gallery-card card" data-family="megafauna" data-title="Elephant (Megafauna)">
-            <div class="gallery-head"><strong>Elephant</strong><span>Megafauna · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_elephant.jpg" data-src="assets/videos/gal_elephant.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="megafauna" data-title="Rhino (Megafauna)">
-            <div class="gallery-head"><strong>Rhino</strong><span>Megafauna · Click to expand</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_rhino.jpg" data-src="assets/videos/gal_rhino.mp4"></video>
-          </article>
-          <article class="gallery-card card" data-family="megafauna" data-title="Bear (Megafauna &amp; Compact)">
-            <div class="gallery-head"><strong>Bear</strong><span>Megafauna &amp; Compact · Click</span></div>
-            <video loop muted playsinline preload="none" poster="assets/videos/gal_bear.jpg" data-src="assets/videos/gal_bear.mp4"></video>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="method" class="alt-bg">
-      <div class="container">
-        <h2>Method Overview</h2>
-        <p class="section-lead">
-          PhyMo separates <em>global motion and physical support</em> from <em>internal limb articulation</em>, locking verified geometry step by step before distilling the resulting 23-species corpus into fast Gravity-View networks.
-        </p>
-
-        <div class="card figure-card">
-          <img src="assets/pipeline.png" alt="PhyMo offline four-step reconstruction pipeline" />
-          <p class="caption">
-            <strong>Factored offline PhyMo pipeline.</strong> From monocular 2D keypoints and static background optical-flow tracks, PhyMo locks: (1) moving camera &amp; world travel, (2) clip-shared bilateral morphology, (3) SRB contact support, continuous <em>C</em><sup>2</sup> vertical dynamics, and soft pose prior, and (4) endpoint-preserving coplanar limb refinement.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card card">
-            <div class="step-num">01</div>
-            <h3>Camera &amp; World Travel</h3>
-            <p>Jointly bundles foreground animal keypoints with static background optical-flow tracks and learned speed/yaw cues, tying global animal displacement directly to scene parallax before locking camera and ground travel.</p>
-          </div>
-          <div class="step-card card">
-            <div class="step-num">02</div>
-            <h3>Clip-Shared Morphology</h3>
-            <p>Calibrates a single 9-D bilateral scale vector across the clip so every bone length stays strictly constant (0.00% drift), paired with a body-relative paw velocity cue to preserve natural stride amplitude.</p>
-          </div>
-          <div class="step-card card">
-            <div class="step-num">03</div>
-            <h3>Support, Dynamics &amp; Prior</h3>
-            <p>Revises 16-state four-foot contacts via segment-Viterbi DP scored by Clarabel wrench-cone fits, removes discrete height ringing with a <em>C</em><sup>2</sup> spline, and softly regularizes occluded limbs with a frozen domestic-mocap VAE.</p>
-          </div>
-          <div class="step-card card">
-            <div class="step-num">04</div>
-            <h3>Endpoint-Preserving Limb IK</h3>
-            <p>Freezes body, camera, feet, and forces, then refines each three-link leg independently via scalar plane swivel and span coordinates, eliminating stable-foot mid-joint branch flips (136 → 0 across 99 clips).</p>
-          </div>
-        </div>
-
-        <div class="subtab-wrap">
-          <div class="subtab-bar" role="tablist" aria-label="Technical deep dive diagrams">
-            <button id="tab-method-support" class="pill-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="method-pane-support" data-method-tab="support">SRB Support &amp; Height Spline</button>
-            <button id="tab-method-ik" class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="method-pane-ik" data-method-tab="ik">Coplanar IK &amp; Reachability Conic</button>
-            <button id="tab-method-neural" class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="method-pane-neural" data-method-tab="neural">Gravity-View Neural Distillation</button>
-          </div>
-
-          <div id="method-pane-support" class="card figure-card method-pane" role="tabpanel" aria-labelledby="tab-method-support">
-            <img src="assets/support_prior.png" alt="Finite-sole SRB support, continuous height spline, and soft VAE prior" />
-            <p class="caption">
-              <strong>Support dynamics and continuous height.</strong> Left: ellipsoid trunk over finite rectangular stance soles with convex wrench cones and lifted swing sole offsets. Right: continuous <em>C</em><sup>2</sup> vertical height spline reduces &gt;2.5&nbsp;Hz vertical ringing to 2.7% of finite-difference acceleration while preserving ballistic flight, softly coupled to a frozen real-dog/horse VAE.
-            </p>
-          </div>
-
-          <div id="method-pane-ik" class="card figure-card method-pane" role="tabpanel" aria-labelledby="tab-method-ik" hidden>
-            <img src="assets/ik_conic.png" alt="Coplanar leg coordinates and projective reachability conic" />
-            <p class="caption">
-              <strong>Coplanar limb coordinates and projective reachability.</strong> Left: fixing hip <em>H</em>, foot <em>F</em>, and bone lengths reduces each leg to plane swivel &psi;<sub><em>i</em></sub>, span <em>b</em>(&eta;<sub><em>i</em></sub>), and forelimb branch sign &sigma;<sub><em>i</em></sub>. Right: projecting the upper-limb reach sphere through intrinsics <strong>K</strong> yields an exact screen-space ellipse <strong>Q</strong><sub><em>A</em></sub> diagnosing upstream calibration clearance &delta;<sub><em>A</em></sub>.
-            </p>
-          </div>
-
-          <div id="method-pane-neural" class="card figure-card method-pane" role="tabpanel" aria-labelledby="tab-method-neural" hidden>
-            <img src="assets/neural_pipeline.png" alt="Feed-forward Gravity-View deterministic regression and Conditional Flow Matching DiT" />
-            <p class="caption">
-              <strong>Millisecond Gravity-View distillation.</strong> Without species labels at test time, scale-normalized 2D rays and background camera rotations feed either (a) Neural Regression via a Temporal Transformer (3.1&nbsp;ms/clip GPU) or (b) Flow Matching DiT (Best-of-4, 31.1&nbsp;ms/clip GPU). Differentiable forward kinematics guarantees zero bone-length drift across frames.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="results">
-      <div class="container">
-        <h2>Quantitative Benchmarks</h2>
-        <p class="section-lead">
-          Evaluated across 152 unseen wild clips paired with Kirin 3D trajectories, 8,276 matched training clips audited on held-out real mocap, and 278 unseen wild test clips across 22 species.
-        </p>
-
-        <div class="subtab-bar" role="tablist" aria-label="Select benchmark table">
-          <button id="tab-bench-fourway" class="pill-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="bench-pane-fourway" data-bench-tab="fourway">4-Way Unseen Wild (152 Clips)</button>
-          <button id="tab-bench-corpus" class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="bench-pane-corpus" data-bench-tab="corpus">Corpus Supervision Proof (8,276 Clips)</button>
-          <button id="tab-bench-neural" class="pill-btn" type="button" role="tab" aria-selected="false" aria-controls="bench-pane-neural" data-bench-tab="neural">Neural Ablations (Mocap + 278 Wild)</button>
-        </div>
-
-        <div id="bench-pane-fourway" class="card table-card bench-pane" role="tabpanel" aria-labelledby="tab-bench-fourway">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Stance Slip (&ell;/s)&nbsp;&darr;</th>
-                  <th>Slowest Paw (&ell;/s)&nbsp;&darr;</th>
-                  <th>Paw Accel. (&ell;/s<sup>2</sup>)</th>
-                  <th>Bend Rate (deg/s)</th>
-                  <th>Excursion (&ell;)</th>
-                  <th>Runtime</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Kirin 3D (Released)</td>
-                  <td>0.514</td>
-                  <td>0.285</td>
-                  <td>7.12</td>
-                  <td><strong>26.0</strong></td>
-                  <td>0.176</td>
-                  <td>&mdash;</td>
-                </tr>
-                <tr>
-                  <td>PhyMo (Offline Opt.)</td>
-                  <td><strong>0.054</strong></td>
-                  <td><strong>0.008</strong></td>
-                  <td>12.65</td>
-                  <td>94.9</td>
-                  <td><strong>0.244</strong></td>
-                  <td>~55 s (CPU)</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td>Neural Regression (Ours)</td>
-                  <td>0.172</td>
-                  <td>0.104</td>
-                  <td><strong>5.62</strong></td>
-                  <td>47.1</td>
-                  <td>0.195</td>
-                  <td><strong>3.1 ms (GPU)</strong></td>
-                </tr>
-                <tr class="highlight-row">
-                  <td>Flow Matching DiT, <em>K</em>=4 (Ours)</td>
-                  <td>0.209</td>
-                  <td>0.124</td>
-                  <td>7.12</td>
-                  <td>59.8</td>
-                  <td>0.231</td>
-                  <td>31.1 ms (GPU)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="caption">
-            Common-skeleton medians over 9,049 matched 10&nbsp;Hz frames across 12 unseen species (normalized by three-link leg length unit &ell;; GPU timings measured on a single NVIDIA RTX 5070 Ti vs. 51–58 s/clip offline CPU). Offline PhyMo and both neural models beat Kirin stance slip on <strong>151 / 152 clips</strong> with <strong>0.00%</strong> bone-length variation.
-          </p>
-        </div>
-
-        <div id="bench-pane-corpus" class="card table-card bench-pane" role="tabpanel" aria-labelledby="tab-bench-corpus" hidden>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Training Supervision</th>
-                  <th>Mocap Side MPJPE (<em>S</em>)&nbsp;&darr;</th>
-                  <th>PA-MPJPE (<em>S</em>)&nbsp;&darr;</th>
-                  <th>Contact F1&nbsp;&uarr;</th>
-                  <th>Stance Slip (<em>S</em>/s)&nbsp;&darr;</th>
-                  <th>Wild Med. 2D (px)&nbsp;&darr;</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Trained on Kirin 3D Labels</td>
-                  <td>0.2099</td>
-                  <td>0.1063</td>
-                  <td>0.271</td>
-                  <td>0.300</td>
-                  <td>11.02</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td><strong>Trained on PhyMo 3D Labels (Ours)</strong></td>
-                  <td><strong>0.1040</strong> (&minus;50.5%)</td>
-                  <td><strong>0.0792</strong> (&minus;25.5%)</td>
-                  <td><strong>0.812</strong></td>
-                  <td><strong>0.179</strong> (&minus;40.3%)</td>
-                  <td><strong>6.33</strong> (&minus;42.6%)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="caption">
-            Identical Temporal Transformers trained uniformly on the exact same 8,276 wild clips (21 species) with zero real mocap (3D errors normalized by withers-to-pelvis spine length <em>S</em>). Replacing Kirin 3D with PhyMo 3D halves real-mocap 3D error and sharply improves contact classification and unseen wild alignment.
-          </p>
-        </div>
-
-        <div id="bench-pane-neural" class="card table-card bench-pane" role="tabpanel" aria-labelledby="tab-bench-neural" hidden>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Model Variant</th>
-                  <th>Side MPJPE (<em>S</em>)&nbsp;&darr;</th>
-                  <th>Head MPJPE (<em>S</em>)&nbsp;&darr;</th>
-                  <th>Occ. Leg (<em>S</em>)&nbsp;&darr;</th>
-                  <th>Occ. Slip (<em>S</em>/s)&nbsp;&darr;</th>
-                  <th>Wild Med. (px)&nbsp;&darr;</th>
-                  <th>Wild Mean (px)&nbsp;&darr;</th>
-                  <th>GPU (ms)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Reg. (3,552 Passed-Only, Uniform)</td>
-                  <td>0.0988</td>
-                  <td>0.0995</td>
-                  <td>0.1228</td>
-                  <td>0.184</td>
-                  <td>6.49</td>
-                  <td>7.30</td>
-                  <td>3.09</td>
-                </tr>
-                <tr>
-                  <td>Reg. (All 20,906, Factorized)</td>
-                  <td>0.1002</td>
-                  <td>0.0964</td>
-                  <td>0.1161</td>
-                  <td>0.155</td>
-                  <td>6.23</td>
-                  <td>7.01</td>
-                  <td>3.08</td>
-                </tr>
-                <tr>
-                  <td>Reg. (+ Mocap, w/o Cam. Cues)</td>
-                  <td>0.0422</td>
-                  <td>0.0420</td>
-                  <td>0.0688</td>
-                  <td>0.144</td>
-                  <td>6.33</td>
-                  <td>7.63</td>
-                  <td><strong>2.89</strong></td>
-                </tr>
-                <tr class="highlight-row">
-                  <td><strong>Reg. (Full Factorized + Mocap)</strong></td>
-                  <td><strong>0.0398</strong></td>
-                  <td><strong>0.0400</strong></td>
-                  <td>0.0649</td>
-                  <td>0.141</td>
-                  <td><strong>5.95</strong></td>
-                  <td><strong>6.57</strong></td>
-                  <td>3.09</td>
-                </tr>
-                <tr>
-                  <td>Flow Matching DiT (<em>K</em>=1)</td>
-                  <td>0.0447</td>
-                  <td>0.0452</td>
-                  <td>0.0558</td>
-                  <td>0.129</td>
-                  <td>6.70</td>
-                  <td>7.50</td>
-                  <td>25.24</td>
-                </tr>
-                <tr class="highlight-row">
-                  <td><strong>Flow Matching DiT (<em>K</em>=4)</strong></td>
-                  <td>0.0448</td>
-                  <td>0.0455</td>
-                  <td><strong>0.0555</strong></td>
-                  <td><strong>0.118</strong></td>
-                  <td>6.06</td>
-                  <td>6.84</td>
-                  <td>31.11</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="caption">
-            Evaluated on 11 held-out real dog/horse mocap takes (spine unit <em>S</em> across lateral, head-on, and 20-frame two-leg burst-occlusion views) and 278 unseen passing wild clips across 22 species (offline PhyMo gets 6.69&nbsp;px median 2D error at 51–58&nbsp;s/clip CPU; neural runtimes measured on one RTX 5070 Ti GPU).
-          </p>
-        </div>
-
-        <div class="stacked-figs">
-          <div class="card figure-card">
-            <img src="assets/neural_diagnostics.png" alt="Neural cross-species accuracy, two-leg burst occlusion, and camera rotation noise sensitivity" />
-            <p class="caption">
-              <strong>Cross-species transfer, burst occlusion &amp; noise robustness.</strong> (a) Deterministic regression outperforms offline PhyMo across all four morphological groups. (b) Under 20-frame two-leg occlusion, Flow Matching DiT (Best-of-4) cuts occluded-leg error by 14.5% and stance slip by 16.3% relative to deterministic regression. (c) Graceful tolerance to camera-rotation noise: at 5&deg; RMS drift/jitter (6.23&nbsp;px), Neural Regression still outperforms clean offline PhyMo (6.69&nbsp;px).
-            </p>
-          </div>
-          <div class="card figure-card">
-            <img src="assets/dynamics_curves.png" alt="Continuous C2 height acceleration curve and mid-joint jump elimination" />
-            <p class="caption">
-              <strong>Physical dynamics &amp; limb continuity.</strong> (a) Continuous <em>C</em><sup>2</sup> cubic height parameterization reduces &gt;2.5&nbsp;Hz vertical ringing to 2.7% while preserving ballistic free fall (<em>c&#776;</em><sub><em>z</em></sub> = &minus;<em>g</em>) during flight. (b) Coplanar leg refinement eliminates all 136 stable-foot mid-joint jumps across the 99-clip cohort while preserving exact upstream invariants.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="corpus" class="alt-bg">
-      <div class="container">
-        <h2>Two-Tier 23-Species 3D Corpus</h2>
-        <p class="section-lead">
-          Automated screening across 29,979 examined AiM3D entries produces both a strictly verified subset for clean benchmarking and a full quality-scored corpus that powers factorized neural distillation. Solver code, trained checkpoints, and the 23-species dataset ledger are releasing at <a href="https://github.com/yoharol/PhyMo" target="_blank" rel="noopener">github.com/yoharol/PhyMo</a>.
-        </p>
-
-        <div class="tier-grid">
-          <div class="card tier-card">
-            <div class="tier-badge">Tier 1 · All-Gate Certified</div>
-            <h3>3,552 High-Confidence Clips (17.0%)</h3>
-            <p>Clears all four conjunctive continuity, excursion, grounding, and SRB dynamics gates simultaneously across 23 species. Ideal for clean test benchmarking, character animation, and physics-based imitation learning without manual cleanup.</p>
-          </div>
-          <div class="card tier-card">
-            <div class="tier-badge badge-alt">Tier 2 · Factorized Supervision</div>
-            <h3>20,906 Quality-Scored Fits</h3>
-            <p>Each completed fit includes five per-axis diagnostic scores (continuity, excursion, grounding, dynamics, alignment). Clips with localized imperfections in one axis still retain reliable pose, contact, and morphology supervision via decoupled loss weights.</p>
-          </div>
-        </div>
-
-        <div class="card figure-card">
-          <img src="assets/reach_scan.png" alt="Projective reachability audit and 23-species automated corpus screening breakdown" />
-          <p class="caption">
-            <strong>Reachability audit &amp; species breakdown.</strong> Left: exact screen-space reachability clearance across 100 clips (8.12&nbsp;px median P95), concentrated in short-legged crouching felines. Right: per-species reconstruction and all-gate pass distribution across 20,906 completed clips spanning 23 species.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="bibtex">
-      <div class="container">
+    <section id="bibtex" class="section">
+      <div class="container narrow">
         <h2>BibTeX</h2>
-        <div class="card bib-card">
-          <div class="bib-top">
-            <span>Cite this work</span>
-            <button id="copy-bib" class="mini-btn" type="button">Copy BibTeX</button>
-          </div>
+        <div class="bib-box">
+          <button id="copy-bib" class="mini-btn copy-btn" type="button">Copy</button>
           <pre><code id="bib-code">@article{wu2026phymo,
   title   = {PhyMo: Physically Grounded Monocular 3D Quadruped Motion Reconstruction Across Diverse Species},
   author  = {Wu, Yuhan and Zhang, Jenmy},
@@ -571,26 +241,22 @@
 
   <footer>
     <div class="container footer-inner">
-      <div class="footer-left">
-        <img class="footer-logo" src="assets/autodesk_logo.svg" alt="Autodesk" />
-        <span>PhyMo · The University of Tokyo &amp; Autodesk Research, Toronto</span>
-      </div>
-      <div class="footer-right">
-        <a href="assets/PhyMo_paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <span>PhyMo · The University of Tokyo &amp; Autodesk Research</span>
+      <div class="footer-links">
+        <a href="assets/PhyMo_paper.pdf" target="_blank" rel="noopener">Paper</a>
         <a href="https://github.com/yoharol/PhyMo" target="_blank" rel="noopener">GitHub</a>
         <a href="https://yuhan-wu.xyz/" target="_blank" rel="noopener">Yuhan Wu</a>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox modal for inspecting Gallery clips at full size -->
-  <div id="gallery-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="lightbox-dialog card">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-dialog">
       <div class="lightbox-head">
-        <strong id="modal-title">Gallery Clip</strong>
-        <button id="modal-close" class="mini-btn" type="button">Close</button>
+        <strong id="lightbox-title">Clip Preview</strong>
+        <button id="lightbox-close" class="mini-btn" type="button">Close</button>
       </div>
-      <video id="modal-video" autoplay loop muted playsinline controls></video>
+      <video id="lightbox-video" autoplay loop muted playsinline controls></video>
     </div>
   </div>
 
