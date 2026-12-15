@@ -11,7 +11,7 @@
   <meta property="og:image" content="assets/videos/hero_teaser.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B4965'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='white'%3EP%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=motions" />
 </head>
 <body>
 
@@ -82,6 +82,65 @@
   </header>
 
   <main>
+    <section id="challenging-motions" class="section alt-bg" aria-labelledby="motions-heading">
+      <div class="container">
+        <h2 id="motions-heading">Beyond Walking</h2>
+        <p class="sec-lead">
+          From a cat balancing on two paws to a horse clearing a fence, compare the <strong>original video</strong>
+          with <strong>Kirin 3D</strong> and <strong>our neural regression model</strong> frame by frame.
+        </p>
+        <div class="motion-picker" role="group" aria-label="Choose a motion">
+          <button type="button" aria-pressed="true" data-clip="d01" data-caption="A cat twists in midair to follow a feather toy in slow motion.">
+            <img src="assets/videos/d01-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D01</strong><span>Twisting leap</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d04" data-caption="A cat balances on its hind legs with both front paws raised.">
+            <img src="assets/videos/d04-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D04</strong><span>Upright balance</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d06" data-caption="A horse turns toward the first fence and clears two jumps outdoors.">
+            <img src="assets/videos/d06-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D06</strong><span>Turn and jump</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d12" data-caption="The camera pans quickly as a horse jumps two fences in an indoor arena.">
+            <img src="assets/videos/d12-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D12</strong><span>Indoor jumps</span>
+          </button>
+          <button type="button" aria-pressed="false" data-clip="d13" data-caption="A horse rears, lands on its front hooves and walks forward.">
+            <img src="assets/videos/d13-thumb.jpg" alt="" width="384" height="216" />
+            <strong>D13</strong><span>Rearing</span>
+          </button>
+        </div>
+        <figure class="video-card motion-player">
+          <video id="motion-video" aria-describedby="motion-caption" width="1736" height="372"
+            loop muted playsinline controls preload="none" data-src="assets/videos/d01.mp4"></video>
+          <div class="motion-transport" hidden>
+            <button type="button" id="motion-play" aria-label="Play">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8Z"/></svg>
+            </button>
+            <input type="range" id="motion-position" aria-label="Video frame" min="0" max="0" value="0" />
+            <span id="motion-time"></span>
+            <button type="button" id="motion-rate" title="Toggle half speed" aria-label="Toggle half speed" aria-pressed="false">1×</button>
+            <button type="button" id="motion-fullscreen" aria-label="Enter fullscreen">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2h6m4 0h6v6m0 4v6h-6M8 18H2v-6"/></svg>
+            </button>
+          </div>
+          <figcaption>
+            <span id="motion-caption" aria-live="polite"></span>
+            <div class="motion-controls">
+              <label><input type="checkbox" id="motion-tracks" /> Show 2D tracks</label>
+              <button class="mini-btn" type="button" data-step="-1" aria-label="Previous frame" title="Previous frame">−1 frame</button>
+              <button class="mini-btn" type="button" data-step="1" aria-label="Next frame" title="Next frame">+1 frame</button>
+            </div>
+            <span id="track-key" hidden>The overlay shows the model’s 2D input tracks and predicted foot contacts. Red indicates support and blue indicates swing. Dashed lines mark lower-confidence tracks.</span>
+          </figcaption>
+        </figure>
+        <p class="motion-note">
+          These are qualitative examples. D01 shares a source video with the training set, D12 is a training clip, and D04, D06 and D13 are test clips. Each Kirin sequence ends one frame early, so its final pose is held for 0.1&nbsp;s.
+        </p>
+      </div>
+    </section>
+
     <section id="wild-results" class="section">
       <div class="container">
         <div class="sec-head">
@@ -260,6 +319,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=motions"></script>
 </body>
 </html>

@@ -19,8 +19,121 @@
     if (src && !video.getAttribute("src")) {
       video.setAttribute("src", src);
       video.load();
+      video.playbackRate = currentSpeed;
     }
-    video.playbackRate = currentSpeed;
+  }
+
+  // A single 10 fps stream keeps the three views synchronized, including when stepping.
+  const motion = document.getElementById("motion-video");
+  if (motion) {
+    const player = motion.closest(".motion-player");
+    const choices = document.querySelectorAll(".motion-picker button");
+    const tracks = document.getElementById("motion-tracks");
+    const caption = document.getElementById("motion-caption");
+    const toggle = document.getElementById("motion-play");
+    const position = document.getElementById("motion-position");
+    const time = document.getElementById("motion-time");
+    const rate = document.getElementById("motion-rate");
+    const fullscreen = document.getElementById("motion-fullscreen");
+    const narrow = window.matchMedia("(max-width: 660px)");
+    let selected = choices[0];
+
+    // Phones show the original above the two reconstructions. Load only the chosen version.
+    function selectSource() {
+      const name = selected.dataset.clip.toUpperCase();
+      const base = "assets/videos/" + selected.dataset.clip + (narrow.matches ? "-mobile" : "");
+      motion.width = narrow.matches ? 640 : 1736;
+      motion.height = narrow.matches ? 620 : 372;
+      motion.poster = base + ".jpg";
+      motion.dataset.src = base + (tracks.checked ? "-tracks.mp4" : ".mp4");
+      caption.textContent = name + " · " + selected.dataset.caption;
+      motion.setAttribute("aria-label", name + " — " +
+        (tracks.checked ? "2D tracks" : "Original video") + ", Kirin 3D and Ours");
+      document.getElementById("track-key").hidden = !tracks.checked;
+    }
+
+    function loadClip(start, play) {
+      const speed = motion.playbackRate;
+      selectSource();
+      motion.preload = "auto";
+      motion.src = motion.dataset.src;
+      motion.load();
+      motion.playbackRate = speed;
+      motion.currentTime = start;
+      if (play) motion.play().catch(() => {});
+    }
+
+    choices.forEach((button) => {
+      button.addEventListener("click", () => {
+        selected.setAttribute("aria-pressed", "false");
+        selected = button;
+        selected.setAttribute("aria-pressed", "true");
+        loadClip(0, !globalPaused);
+      });
+    });
+    tracks.addEventListener("change", () => loadClip(motion.currentTime, !motion.paused));
+    narrow.addEventListener("change", () => {
+      if (motion.hasAttribute("src")) loadClip(motion.currentTime, !motion.paused);
+      else selectSource();
+    });
+
+    function updateProgress() {
+      if (!Number.isFinite(motion.duration)) return;
+      position.max = Math.round(motion.duration * 10) - 1;
+      position.value = Math.floor(motion.currentTime * 10);
+      time.textContent = (position.value / 10).toFixed(1) + " / " + motion.duration.toFixed(1) + " s";
+    }
+
+    function seekFrame(index) {
+      if (!Number.isFinite(motion.duration)) return;
+      motion.pause();
+      // The center of the frame avoids rounding at presentation timestamp boundaries.
+      motion.currentTime = (Math.max(0, Math.min(index, position.max)) + 0.5) / 10;
+      updateProgress();
+    }
+
+    motion.addEventListener("loadedmetadata", updateProgress);
+    motion.addEventListener("timeupdate", updateProgress);
+    position.addEventListener("input", () => seekFrame(Number(position.value)));
+    player.querySelectorAll("[data-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        seekFrame(Math.floor(motion.currentTime * 10) + Number(button.dataset.step));
+      });
+    });
+
+    function togglePlayback() {
+      if (motion.paused) motion.play().catch(() => {});
+      else motion.pause();
+    }
+    function updatePlayback() {
+      toggle.setAttribute("aria-label", motion.paused ? "Play" : "Pause");
+      toggle.querySelector("path").setAttribute("d", motion.paused ? "M4 2v16l14-8Z" : "M3 2h5v16H3ZM12 2h5v16h-5Z");
+    }
+    motion.addEventListener("play", updatePlayback);
+    motion.addEventListener("pause", updatePlayback);
+    toggle.addEventListener("click", togglePlayback);
+    motion.addEventListener("click", togglePlayback);
+    rate.addEventListener("click", () => {
+      motion.playbackRate = motion.playbackRate === 1 ? 0.5 : 1;
+    });
+    motion.addEventListener("ratechange", () => {
+      rate.textContent = motion.playbackRate + "×";
+      rate.setAttribute("aria-pressed", String(motion.playbackRate === 0.5));
+    });
+
+    fullscreen.hidden = !document.fullscreenEnabled && !motion.webkitEnterFullscreen;
+    fullscreen.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.fullscreenEnabled) player.requestFullscreen();
+      else motion.webkitEnterFullscreen();
+    });
+    player.addEventListener("fullscreenchange", () => {
+      fullscreen.setAttribute("aria-label", document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen");
+    });
+    tracks.checked = false;
+    selectSource();
+    motion.controls = false;
+    player.querySelector(".motion-transport").hidden = false;
   }
 
   if ("IntersectionObserver" in window) {

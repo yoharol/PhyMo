@@ -314,6 +314,107 @@ h2 {
   color: var(--ink);
 }
 
+.motion-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.motion-picker button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  padding: 0 0 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.motion-picker img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.motion-picker strong { margin-right: 8px; }
+.motion-picker button:hover { border-color: var(--accent); }
+.motion-picker button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.motion-player video { cursor: pointer; }
+.motion-transport:not([hidden]) {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: #141f2a;
+  color: white;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.motion-transport button {
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 42px;
+  height: 40px;
+  padding: 0;
+}
+
+.motion-transport button:hover { color: #7ce9cd; }
+.motion-transport svg { width: 17px; display: block; margin: auto; fill: currentColor; }
+#motion-position {
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  accent-color: #7ce9cd;
+  margin: 0 14px 0 4px;
+}
+
+.motion-player:fullscreen {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #141f2a;
+}
+
+.motion-player:fullscreen video { min-height: 0; object-fit: contain; }
+.motion-player:fullscreen figcaption { background: white; }
+.motion-player:fullscreen .motion-transport { flex-shrink: 0; }
+
+.motion-player figcaption, .motion-controls, .motion-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.motion-player figcaption { justify-content: space-between; }
+.motion-controls label { cursor: pointer; margin-right: 6px; }
+.motion-controls input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#track-key { flex-basis: 100%; }
+.motion-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
 .abstract-text {
   margin: 0 0 28px;
   text-align: justify;
@@ -428,9 +529,30 @@ footer {
   background: #141b26;
 }
 
+@media (max-width: 840px) {
+  .motion-picker strong { margin: 0; }
+  .motion-picker span { display: block; }
+}
+
 @media (max-width: 760px) {
   .hero { padding: 36px 0 28px; }
   .section { padding: 38px 0; }
   .grid-2 { grid-template-columns: 1fr; }
   .abstract-text { text-align: left; }
+  .motion-picker { gap: 6px; margin-bottom: 12px; }
+  .motion-picker button { padding-bottom: 4px; }
+  .motion-picker img { margin-bottom: 4px; }
+  .motion-controls { gap: 5px; }
+  .motion-controls .mini-btn { padding: 8px; }
+  .motion-player figcaption { padding: 10px; }
+}
+
+@media (max-width: 620px) {
+  .motion-picker span { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .motion-controls { font-size: .82rem; }
+  .motion-controls .mini-btn { font-size: .78rem; padding: 8px 6px; }
+}
+
+@media (max-width: 365px) {
+  .motion-controls label { flex-basis: 100%; }
 }
