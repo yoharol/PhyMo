@@ -7,7 +7,9 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-1E6091)](docs/assets/PhyMo_paper.pdf)
 [![Release Status](https://img.shields.io/badge/Code_%26_Corpus-Releasing_Soon-475569)](#release-roadmap)
 
-**PhyMo** is a physically grounded offline framework and distilled Gravity-View neural reconstruction suite that recovers continuous, world-grounded 3D locomotion from casual monocular quadruped videos across 23 species.
+**PhyMo** reconstructs 3D quadruped motion in world coordinates from **2D keypoint tracks** and camera information. An external tracker supplies the animal landmarks. In our experiments we use the 2D detections released by Kirin with AiM3D, mapped to 17 landmarks per frame.
+
+The offline optimizer also uses background features tracked in the video to estimate camera motion. The neural models take the keypoint tracks, their reliability, camera intrinsics and estimated camera rotations. In the wild-video benchmarks, those rotations come from the offline fit. The GPU timings below measure reconstruction once these inputs are available. They exclude 2D tracking and camera rotation estimation.
 
 ---
 

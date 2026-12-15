@@ -57,6 +57,7 @@ body {
 }
 
 .title {
+  text-wrap: balance;
   margin: 0 auto 18px;
   max-width: 860px;
   font-size: clamp(1.85rem, 3.3vw, 2.55rem);
@@ -168,6 +169,7 @@ body {
 }
 
 .teaser-lead {
+  text-wrap: balance;
   max-width: 820px;
   margin: 0 auto 22px;
   font-size: 1.03rem;
